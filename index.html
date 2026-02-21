@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cosmovisión de los Cuatro Pueblos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #db6015;
+      --yellow: #f7be00;
+      --dark-blue: #244b5a;
+      --brick: #993921;
+      --light-bg: #fdf8f2;
+      --white: #ffffff;
+      --gray: #e8e0d5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--light-bg);
+      color: #2a2a2a;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    [contenteditable="true"], input {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      user-select: text;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, var(--dark-blue) 0%, #1a3542 60%, var(--brick) 100%);
+      padding: 24px 32px 20px;
+      position: relative; overflow: hidden;
+    }
+    .header::before {
+      content: ''; position: absolute; top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      background: rgba(247,190,0,0.12); border-radius: 50%;
+    }
+    .header::after {
+      content: ''; position: absolute; bottom: -60px; left: 30%;
+      width: 160px; height: 160px;
+      background: rgba(219,96,21,0.15); border-radius: 50%;
+    }
+    .header-inner { position: relative; z-index:1; display: flex; align-items: flex-start; gap: 20px; }
+    .logo-area {
+      flex-shrink: 0; width: 64px; height: 64px;
+      background: var(--yellow); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700; color: var(--dark-blue);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .header-text { flex: 1; }
+    .header-text .institution {
+      color: var(--yellow); font-size: 11px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .header-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 26px); font-weight: 700;
+      color: var(--white); line-height: 1.2; margin-bottom: 6px;
+    }
+    .header-text .subtitle { color: rgba(255,255,255,0.75); font-size: 13px; }
+    .course-tag {
+      background: rgba(247,190,0,0.18); border: 1px solid rgba(247,190,0,0.4);
+      color: var(--yellow); font-size: 11px; font-weight: 600; letter-spacing: 1px;
+      padding: 3px 10px; border-radius: 20px; display: inline-block; margin-top: 8px;
+    }
+
+    .instructions-bar {
+      background: var(--orange); padding: 10px 32px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .instructions-bar span { color: white; font-size: 13px; font-weight: 600; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px; }
+
+    /* ===== ACTIVITY CARD ===== */
+    .activity-card {
+      background: white; border-radius: 16px;
+      border-left: 5px solid var(--dark-blue);
+      padding: 20px 24px; margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .activity-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; color: var(--dark-blue); margin-bottom: 8px;
+    }
+    .activity-card p { font-size: 14px; line-height: 1.6; color: #555; }
+    .requirement-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .pill.orange { background: #fff3ea; border: 1px solid var(--orange); border-radius: 20px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--orange); }
+
+    /* ===== STUDENT INFO ===== */
+    .student-info {
+      background: white; border-radius: 16px;
+      padding: 20px 24px; margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      display: grid; grid-template-columns: 2fr 1fr; gap: 14px;
+    }
+    .field-group label {
+      display: block; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--dark-blue); margin-bottom: 6px;
+    }
+    .field-group input {
+      width: 100%; border: 2px solid var(--gray); border-radius: 8px;
+      padding: 9px 12px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 14px; color: #333; background: var(--light-bg);
+      transition: border-color 0.2s; outline: none;
+      -webkit-user-select: text; user-select: text;
+    }
+    .field-group input:focus { border-color: var(--orange); background: white; }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .section-title .line { flex: 1; height: 2px; background: var(--gray); border-radius: 2px; }
+    .section-title span { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--dark-blue); white-space: nowrap; }
+
+    /* ===== TABLE ===== */
+    .table-wrapper {
+      background: white; border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      overflow: hidden; margin-bottom: 28px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr { background: var(--dark-blue); }
+    thead th {
+      color: white; font-size: 13px; font-weight: 700;
+      padding: 14px 10px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1); vertical-align: middle;
+    }
+    thead th:first-child { text-align: left; padding-left: 18px; width: 160px; }
+    .pueblo-icon { font-size: 22px; }
+    .pueblo-label { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+    .pueblo-sub { font-size: 10px; font-weight: 400; opacity: 0.75; }
+
+    tbody tr:nth-child(even) { background: #fafafa; }
+    tbody tr:nth-child(odd)  { background: white; }
+    tbody tr:hover { background: #fff8f2; }
+
+    tbody td {
+      border-right: 1px solid var(--gray);
+      border-bottom: 1px solid var(--gray);
+      vertical-align: top; padding: 0;
+    }
+    tbody td:first-child {
+      background: linear-gradient(to right, var(--dark-blue), #2e6070);
+      padding: 14px 14px 14px 18px; vertical-align: middle;
+    }
+    .aspect-label { color: white; font-size: 12px; font-weight: 700; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.5px; }
+    .aspect-desc  { color: rgba(255,255,255,0.65); font-size: 10px; margin-top: 3px; font-style: italic; }
+
+    .col-maya     { border-top: 3px solid #27ae60; }
+    .col-xinca    { border-top: 3px solid #8e44ad; }
+    .col-garifuna { border-top: 3px solid #e67e22; }
+    .col-ladino   { border-top: 3px solid #2980b9; }
+
+    /* ===== CONTENTEDITABLE CELLS ===== */
+    .cell-edit {
+      min-height: 90px; padding: 10px 12px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px; line-height: 1.6; color: #333;
+      outline: none; display: block;
+    }
+    .cell-edit:focus { background: rgba(219,96,21,0.04); }
+    .cell-edit:empty::before {
+      content: attr(data-placeholder);
+      color: #c5bdb5; font-style: italic; font-size: 12px; pointer-events: none;
+    }
+
+    /* ===== REFLECTION ===== */
+    .reflection-card {
+      background: white; border-radius: 16px;
+      border-left: 5px solid var(--yellow);
+      padding: 20px 24px; margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .reflection-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-blue); font-size: 16px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ref-field label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--dark-blue); display: block; margin-bottom: 6px;
+    }
+    .ref-edit {
+      width: 100%; border: 2px solid var(--gray); border-radius: 8px;
+      padding: 10px 12px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 13px; line-height: 1.6; color: #333;
+      min-height: 80px; background: var(--light-bg); outline: none;
+      transition: border-color 0.2s;
+      -webkit-user-select: text; user-select: text;
+      display: block;
+    }
+    .ref-edit:focus { border-color: var(--yellow); background: white; }
+    .ref-edit:empty::before {
+      content: attr(data-placeholder);
+      color: #c5bdb5; font-style: italic; font-size: 12px; pointer-events: none;
+    }
+
+    /* ===== DOWNLOAD AREA ===== */
+    .download-area { padding: 10px 0 20px; }
+    .download-box {
+      background: white; border-radius: 16px;
+      border: 2px dashed var(--orange);
+      padding: 24px 28px;
+      box-shadow: 0 2px 16px rgba(219,96,21,0.1);
+    }
+    .download-title {
+      font-family: 'Playfair Display', serif;
+      color: var(--dark-blue); font-size: 17px;
+      margin-bottom: 18px; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .download-steps {
+      display: flex; align-items: stretch; gap: 12px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .step {
+      display: flex; align-items: flex-start; gap: 10px;
+      flex: 1; min-width: 160px;
+      background: var(--light-bg); border-radius: 10px; padding: 14px;
+    }
+    .step-num {
+      background: var(--orange); color: white;
+      font-weight: 800; font-size: 14px;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-text { font-size: 13px; line-height: 1.5; color: #444; }
+    .step-text strong { color: var(--dark-blue); }
+    .step-arrow {
+      font-size: 22px; color: var(--orange); font-weight: 700;
+      flex-shrink: 0; display: flex; align-items: center;
+    }
+    @media (max-width: 640px) { .step-arrow { display: none; } }
+    .btn-download {
+      display: block; width: 100%;
+      background: linear-gradient(135deg, var(--orange), var(--brick));
+      color: white; border: none; border-radius: 12px;
+      padding: 16px 40px; font-family: 'Source Sans 3', sans-serif;
+      font-size: 16px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px;
+      box-shadow: 0 4px 20px rgba(219,96,21,0.4);
+      transition: transform 0.15s, box-shadow 0.15s; text-align: center;
+    }
+    .btn-download:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(219,96,21,0.45); }
+    .btn-download:active { transform: translateY(0); }
+
+    footer {
+      background: var(--dark-blue);
+      color: rgba(255,255,255,0.5);
+      text-align: center; font-size: 11px; padding: 14px;
+    }
+
+    /* ===== PRINT HEADER ===== */
+    .print-header { display: none; }
+
+    /* ===== PRINT / PDF ===== */
+    @media print {
+      @page { margin: 1.5cm 1.8cm; size: A4; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      body {
+        background: white !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 11pt !important; line-height: 1.5 !important;
+        color: #000 !important;
+        -webkit-user-select: text !important; user-select: text !important;
+      }
+
+      .header, .instructions-bar, .download-area, footer,
+      .course-tag, .requirement-pills, .aspect-desc,
+      .pueblo-icon, .pueblo-sub { display: none !important; }
+
+      .print-header {
+        display: block !important; text-align: center;
+        margin-bottom: 14pt; padding-bottom: 10pt;
+        border-bottom: 2pt solid #244b5a;
+      }
+      .print-header h1 {
+        font-family: Arial, sans-serif !important;
+        font-size: 14pt !important; font-weight: bold; color: #244b5a; margin-bottom: 3pt;
+      }
+      .print-header p { font-size: 9pt !important; color: #666; }
+
+      .container { padding: 0 !important; max-width: 100% !important; }
+
+      .activity-card {
+        border: 1pt solid #244b5a !important; border-radius: 0 !important;
+        box-shadow: none !important; page-break-inside: avoid;
+        margin-bottom: 10pt !important; padding: 8pt 10pt !important;
+      }
+      .activity-card h2 { font-family: Arial, sans-serif !important; font-size: 11pt !important; color: #244b5a; margin-bottom: 4pt; }
+      .activity-card p  { font-size: 10pt !important; }
+
+      .student-info {
+        border: 1pt solid #ccc !important; border-radius: 0 !important;
+        box-shadow: none !important; margin-bottom: 10pt !important;
+        padding: 8pt 10pt !important;
+        display: grid !important; grid-template-columns: 2fr 1fr !important; gap: 10pt !important;
+      }
+      .field-group label { font-family: Arial, sans-serif !important; font-size: 9pt !important; color: #244b5a; }
+      .field-group input {
+        border: none !important; border-bottom: 1pt solid #666 !important;
+        border-radius: 0 !important; padding: 3pt 0 !important;
+        background: transparent !important;
+        font-family: Arial, sans-serif !important; font-size: 11pt !important;
+      }
+
+      .section-title span { font-family: Arial, sans-serif !important; font-size: 11pt !important; color: #244b5a; }
+      .section-title .line { display: none !important; }
+
+      .table-wrapper {
+        box-shadow: none !important; border-radius: 0 !important;
+        border: 1pt solid #ccc !important; margin-bottom: 10pt !important;
+        page-break-inside: auto;
+      }
+      table {
+        font-family: Arial, sans-serif !important; font-size: 9pt !important;
+        table-layout: fixed; width: 100% !important;
+      }
+      thead tr { background: #244b5a !important; }
+      thead th { color: white !important; font-size: 9pt !important; padding: 6pt 5pt !important; }
+      thead th:first-child { width: 120pt !important; }
+
+      tbody td:first-child {
+        background: #244b5a !important;
+        padding: 6pt 6pt 6pt 8pt !important; width: 120pt !important;
+      }
+      .aspect-label { color: white !important; font-size: 8pt !important; font-weight: bold; }
+      tbody td { vertical-align: top; padding: 0 !important; }
+      tbody tr { page-break-inside: avoid; }
+
+      /* KEY FIX: contenteditable prints exactly as displayed */
+      .cell-edit {
+        font-family: Arial, sans-serif !important;
+        font-size: 9pt !important; line-height: 1.5 !important;
+        min-height: 50pt !important; padding: 6pt 7pt !important;
+        display: block !important; overflow: visible !important;
+        word-wrap: break-word !important;
+      }
+      /* Completely hide placeholder text in print */
+      .cell-edit:empty::before { content: '' !important; display: none !important; }
+
+      .col-maya     { border-top: 2pt solid #27ae60 !important; }
+      .col-xinca    { border-top: 2pt solid #8e44ad !important; }
+      .col-garifuna { border-top: 2pt solid #e67e22 !important; }
+      .col-ladino   { border-top: 2pt solid #2980b9 !important; }
+
+      .reflection-card {
+        border: 1pt solid #f7be00 !important; border-radius: 0 !important;
+        box-shadow: none !important; padding: 8pt 10pt !important;
+        page-break-inside: avoid;
+      }
+      .reflection-card h3 { font-family: Arial, sans-serif !important; font-size: 10pt !important; color: #244b5a; }
+      .ref-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8pt !important; }
+      .ref-field label { font-family: Arial, sans-serif !important; font-size: 8pt !important; color: #244b5a; }
+      .ref-edit {
+        font-family: Arial, sans-serif !important; font-size: 9pt !important;
+        line-height: 1.5 !important;
+        border: none !important; border-bottom: 1pt solid #aaa !important;
+        border-radius: 0 !important; background: transparent !important;
+        padding: 3pt 0 !important; min-height: 40pt !important;
+        overflow: visible !important; display: block !important;
+      }
+      .ref-edit:empty::before { content: '' !important; display: none !important; }
+    }
+
+    @media (max-width: 700px) {
+      .student-info { grid-template-columns: 1fr; }
+      thead th:first-child { width: 100px; }
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">E</div>
+    <div class="header-text">
+      <div class="institution">Escolaris</div>
+      <h1>Cosmovisión de los Cuatro Pueblos de Guatemala</h1>
+      <div class="subtitle">Nuestro país es multicultural y multiétnico</div>
+      <span class="course-tag">🔬 Biología · 5° Bachillerato</span>
+    </div>
+  </div>
+</div>
+
+<div class="instructions-bar">
+  <span>📋 Haz clic en cada celda para escribir tu respuesta. Al terminar, presiona <strong>"Descargar mi tarea como PDF"</strong> al final de la página.</span>
+</div>
+
+<!-- Visible only in PDF print -->
+<div class="print-header">
+  <h1>Cosmovisión de los Cuatro Pueblos de Guatemala</h1>
+  <p>Escolaris · Biología · 5° Bachillerato</p>
+</div>
+
+<div class="container">
+
+  <div class="activity-card">
+    <h2>📌 Descripción de la Actividad</h2>
+    <p>Nuestro país es <strong>multicultural y multiétnico</strong>. Para comprender mejor la concepción de la vida, completa el siguiente cuadro de doble entrada explicando los aspectos más relevantes de la <strong>Cosmovisión</strong> de los cuatro pueblos: Maya, Xinca, Garífuna y Ladino.</p>
+    <div class="requirement-pills">
+      <span class="pill orange">⏰ Entrega puntual</span>
+    </div>
+  </div>
+
+  <div class="student-info">
+    <div class="field-group">
+      <label>Nombre completo del estudiante</label>
+      <input type="text" id="nombre" placeholder="Escribe tu nombre completo aquí..." autocomplete="off"/>
+    </div>
+    <div class="field-group">
+      <label>Fecha de entrega</label>
+      <input type="date" id="fecha"/>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <div class="line"></div>
+    <span>🗺️ Cuadro de Doble Entrada — Cosmovisión de los Cuatro Pueblos</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th class="col-maya">
+            <div class="pueblo-icon">🌿</div>
+            <div class="pueblo-label">Pueblo Maya</div>
+            <div class="pueblo-sub">Cosmovisión ancestral</div>
+          </th>
+          <th class="col-xinca">
+            <div class="pueblo-icon">🌄</div>
+            <div class="pueblo-label">Pueblo Xinca</div>
+            <div class="pueblo-sub">Patrimonio del sur</div>
+          </th>
+          <th class="col-garifuna">
+            <div class="pueblo-icon">🌊</div>
+            <div class="pueblo-label">Pueblo Garífuna</div>
+            <div class="pueblo-sub">Caribe guatemalteco</div>
+          </th>
+          <th class="col-ladino">
+            <div class="pueblo-icon">🏡</div>
+            <div class="pueblo-label">Pueblo Ladino</div>
+            <div class="pueblo-sub">Mestizaje cultural</div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="aspect-label">1. Origen del mundo y del ser humano</div><div class="aspect-desc">¿Cómo explica este pueblo la creación?</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">2. Relación con la naturaleza</div><div class="aspect-desc">Vínculo con la tierra, el cosmos y los seres vivos</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">3. Espiritualidad y religiosidad</div><div class="aspect-desc">Creencias, rituales y prácticas espirituales</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">4. Idioma y expresión cultural</div><div class="aspect-desc">Lengua, tradición oral, música y arte</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">5. Organización social y comunitaria</div><div class="aspect-desc">Familia, comunidad y liderazgo</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">6. Valores y principios de vida</div><div class="aspect-desc">Principios éticos y morales que guían su vida</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">7. Visión del tiempo e historia</div><div class="aspect-desc">Memoria colectiva, calendarios y futuro</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+        <tr>
+          <td><div class="aspect-label">8. Alimentación y relación con la tierra</div><div class="aspect-desc">Prácticas agrícolas o de subsistencia</div></td>
+          <td class="col-maya"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-xinca"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-garifuna"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+          <td class="col-ladino"><div class="cell-edit" contenteditable="true" data-placeholder="Escribe aquí..."></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reflection-card">
+    <h3>🧠 Metacognición — Reflexión Personal</h3>
+    <div class="ref-grid">
+      <div class="ref-field">
+        <label>¿Qué aprendí sobre los cuatro pueblos?</label>
+        <div class="ref-edit" contenteditable="true" data-placeholder="Describe los aprendizajes más importantes de esta actividad..."></div>
+      </div>
+      <div class="ref-field">
+        <label>¿Qué aspecto me resultó más difícil de investigar?</label>
+        <div class="ref-edit" contenteditable="true" data-placeholder="¿Qué pueblo o aspecto te fue más difícil de encontrar? ¿Por qué?"></div>
+      </div>
+      <div class="ref-field">
+        <label>¿Cómo se relaciona la cosmovisión con nuestra identidad guatemalteca?</label>
+        <div class="ref-edit" contenteditable="true" data-placeholder="Explica la conexión entre cosmovisión e identidad..."></div>
+      </div>
+      <div class="ref-field">
+        <label>¿Qué fuentes utilicé para investigar?</label>
+        <div class="ref-edit" contenteditable="true" data-placeholder="Libros, páginas web, entrevistas, etc."></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="download-area">
+    <div class="download-box">
+      <div class="download-title">⬇️ ¿Cómo entregar tu tarea?</div>
+      <div class="download-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Asegúrate de haber escrito tu <strong>nombre completo</strong> y completado todas las celdas del cuadro.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Haz clic en el botón naranja de abajo para abrir la ventana de descarga.</div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">En la ventana que aparezca, selecciona <strong>"Guardar como PDF"</strong> como destino y guarda tu archivo.</div>
+        </div>
+      </div>
+      <button class="btn-download" onclick="descargarPDF()">
+        ⬇️ Descargar mi tarea como PDF
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © Escolaris · Todos los derechos reservados · Material de uso educativo exclusivo
+</footer>
+
+<script>
+  // Block copy/cut/right-click
+  document.addEventListener('copy',        e => e.preventDefault());
+  document.addEventListener('cut',         e => e.preventDefault());
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey || e.metaKey) {
+      if (['c','x','u','s'].includes(e.key.toLowerCase())) e.preventDefault();
+    }
+    if (e.key === 'F12') e.preventDefault();
+  });
+
+  // Set today's date
+  const today = new Date();
+  document.getElementById('fecha').value =
+    today.getFullYear() + '-' +
+    String(today.getMonth()+1).padStart(2,'0') + '-' +
+    String(today.getDate()).padStart(2,'0');
+
+  // Paste as plain text only (prevents rich formatting)
+  document.querySelectorAll('[contenteditable]').forEach(el => {
+    el.addEventListener('paste', function(e) {
+      e.preventDefault();
+      const text = e.clipboardData.getData('text/plain');
+      document.execCommand('insertText', false, text);
+    });
+  });
+
+  // PDF Download
+  function descargarPDF() {
+    const nombre = document.getElementById('nombre').value.trim();
+    if (!nombre) {
+      alert('⚠️ Por favor escribe tu nombre completo antes de descargar el PDF.');
+      document.getElementById('nombre').focus();
+      return;
+    }
+    const orig = document.title;
+    document.title = 'Cosmovisión_CuatroPueblos_' + nombre.replace(/\s+/g,'_');
+    window.print();
+    document.title = orig;
+  }
+</script>
+</body>
+</html>
